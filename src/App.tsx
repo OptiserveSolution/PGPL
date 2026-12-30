@@ -3,6 +3,7 @@ import { type ContactPrefill } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { LegalModal } from './components/LegalModal';
+import { SplashCursor } from './components/SplashCursor';
 import type { EnquiryType, LegalDocumentKey } from './data/company';
 import { AboutPage } from './pages/AboutPage';
 import { CareersPage } from './pages/CareersPage';
@@ -136,6 +137,26 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-ink-primary">
+      <SplashCursor
+        colors={['#10b981']}
+        rainbow={false}
+        colorSpeed={1}
+        size={0.3}
+        trail={0.32}
+        intensity={0.78}
+        force={0.75}
+        swirl={2.2}
+        momentum={0.75}
+        shading={1}
+        quality="high"
+        clickSplash
+        intro
+        theme="light"
+        opacity={0.4}
+        zIndex={35}
+        finePointerOnly
+      />
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-forest-deep focus:text-white focus:text-sm focus:font-semibold"
