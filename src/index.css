@@ -73,11 +73,7 @@
 .reveal {
   opacity: 0;
   transform: translate3d(0, 36px, 0) scale(0.98);
-  transition:
-    opacity var(--duration-reveal) var(--ease-institutional),
-    transform var(--duration-reveal) var(--ease-institutional),
-    clip-path var(--duration-rule) var(--ease-institutional);
-  transition-delay: var(--reveal-delay, 0ms);
+  transition: none;
   will-change: opacity, transform;
 }
 
@@ -108,8 +104,7 @@
   opacity: 1;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform var(--duration-rule) var(--ease-rule);
-  transition-delay: var(--reveal-delay, 0ms);
+  transition: none;
   will-change: transform;
 }
 
@@ -117,8 +112,7 @@
   opacity: 1;
   transform: scaleX(0);
   transform-origin: right center;
-  transition: transform var(--duration-rule) var(--ease-rule);
-  transition-delay: var(--reveal-delay, 0ms);
+  transition: none;
   will-change: transform;
 }
 
@@ -126,8 +120,7 @@
   opacity: 1;
   transform: scaleX(0);
   transform-origin: center center;
-  transition: transform var(--duration-rule) var(--ease-rule);
-  transition-delay: var(--reveal-delay, 0ms);
+  transition: none;
   will-change: transform;
 }
 
@@ -135,8 +128,7 @@
   opacity: 1;
   transform: scaleY(0);
   transform-origin: top center;
-  transition: transform 700ms var(--ease-rule);
-  transition-delay: var(--reveal-delay, 0ms);
+  transition: none;
   will-change: transform;
 }
 
@@ -144,6 +136,11 @@
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   clip-path: inset(0 0 0 0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-institutional),
+    transform var(--duration-reveal) var(--ease-institutional),
+    clip-path var(--duration-rule) var(--ease-institutional);
+  transition-delay: var(--reveal-delay, 0ms);
   will-change: auto;
 }
 
@@ -152,10 +149,14 @@
 .reveal[data-variant="rule-x-right"].is-visible,
 .reveal[data-variant="rule-center"].is-visible {
   transform: scaleX(1);
+  transition: transform var(--duration-rule) var(--ease-rule);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal[data-variant="rule-y"].is-visible {
   transform: scaleY(1);
+  transition: transform 700ms var(--ease-rule);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 /* Above-the-fold Hero arrival (never waits for IntersectionObserver) */

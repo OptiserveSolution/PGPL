@@ -10,7 +10,7 @@ interface AnimatedCounterProps {
 }
 
 /**
- * Smooth institutional numeric roll-up triggered once when scrolled into view.
+ * Smooth institutional numeric roll-up that replays whenever scrolled back into view.
  */
 export function AnimatedCounter({
   target,
@@ -31,14 +31,19 @@ export function AnimatedCounter({
   });
 
   useEffect(() => {
-    if (!isVisible) return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
       setValue(target);
       return;
     }
 
+    if (!isVisible) {
+      setValue(0);
+      return;
+    }
+
     let rafId = 0;
     const start = performance.now();
+    setValue(0);
 
     const step = (now: number) => {
       const elapsed = now - start;
