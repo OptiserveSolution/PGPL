@@ -65,12 +65,8 @@ export function Hero({ onNavigate, onInvestorEnquiry }: HeroProps) {
           <div className="hero-copy-scrub lg:col-span-7 flex flex-col justify-center min-w-0">
             <div
               style={heroDelay(0)}
-              className="animate-hero-enter inline-flex items-center gap-2.5 self-start max-w-full px-3.5 py-1.5 rounded-full bg-canvas-secondary/95 border border-line-subtle backdrop-blur-xs mb-5 sm:mb-6"
+              className="animate-hero-enter inline-flex items-center self-start max-w-full px-3.5 py-1.5 rounded-full bg-canvas-secondary/95 border border-line-subtle backdrop-blur-xs mb-5 sm:mb-6"
             >
-              <span
-                className="w-1.5 h-1.5 rounded-full bg-brand-red shrink-0"
-                aria-hidden="true"
-              />
               <p className="text-[11.5px] sm:text-[12.5px] font-semibold text-ink-secondary tracking-[0.015em]">
                 Private Equity &amp; Venture Capital · Kathmandu,&nbsp;Nepal
               </p>
@@ -190,15 +186,9 @@ export function Hero({ onNavigate, onInvestorEnquiry }: HeroProps) {
                 className="animate-hero-enter card-lift group block w-full bg-forest-deep/92 hover:bg-forest-deep backdrop-blur-md text-white border border-white/15 rounded-[2px] p-5 shadow-[0_14px_34px_rgba(18,61,44,0.22)]"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="inline-flex items-center gap-2">
-                    <span
-                      className="w-1.5 h-1.5 rounded-full bg-brand-red shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C6D6CE]">
-                      Proposed Fund
-                    </span>
-                  </div>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#C6D6CE]">
+                    Proposed Fund
+                  </span>
                   <ArrowUpRight
                     className="w-4 h-4 text-[#C6D6CE] group-hover:text-white transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0"
                     aria-hidden="true"
