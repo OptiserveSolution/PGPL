@@ -14,6 +14,12 @@
   --color-ink-secondary: #66736B;
   --color-line-subtle: #E1E7E2;
 
+  /* Text Selection Tokens (WCAG AAA contrast on both light and dark brand surfaces) */
+  --color-selection-bg: #066236;
+  --color-selection-text: #FFFFFF;
+  --color-selection-bg-inverse: #E6F2EC;
+  --color-selection-text-inverse: #123D2C;
+
   /* Typography */
   --font-serif: "Libre Baskerville", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -59,6 +65,73 @@
   textarea:focus-visible {
     outline: 2px solid var(--color-brand-green);
     outline-offset: 2px;
+  }
+
+  /* ------------------------------------------------------------------------ */
+  /* Consistent, High-Contrast Text Selection                                 */
+  /* Separate ::selection and ::-moz-selection blocks for browser support.    */
+  /* ------------------------------------------------------------------------ */
+
+  ::selection {
+    background-color: var(--color-selection-bg);
+    color: var(--color-selection-text);
+    text-shadow: none;
+  }
+
+  ::-moz-selection {
+    background-color: var(--color-selection-bg);
+    color: var(--color-selection-text);
+    text-shadow: none;
+  }
+
+  /* Inverted selection on dark brand surfaces (forest-deep, forest-surface, brand-green) */
+  .bg-forest-deep::selection,
+  .bg-forest-deep ::selection,
+  .bg-forest-deep\/92::selection,
+  .bg-forest-deep\/92 ::selection,
+  .bg-forest-surface::selection,
+  .bg-forest-surface ::selection,
+  .bg-brand-green::selection,
+  .bg-brand-green ::selection,
+  .bg-brand-green-dark::selection,
+  .bg-brand-green-dark ::selection {
+    background-color: var(--color-selection-bg-inverse);
+    color: var(--color-selection-text-inverse);
+    text-shadow: none;
+  }
+
+  .bg-forest-deep::-moz-selection,
+  .bg-forest-deep ::-moz-selection,
+  .bg-forest-deep\/92::-moz-selection,
+  .bg-forest-deep\/92 ::-moz-selection,
+  .bg-forest-surface::-moz-selection,
+  .bg-forest-surface ::-moz-selection,
+  .bg-brand-green::-moz-selection,
+  .bg-brand-green ::-moz-selection,
+  .bg-brand-green-dark::-moz-selection,
+  .bg-brand-green-dark ::-moz-selection {
+    background-color: var(--color-selection-bg-inverse);
+    color: var(--color-selection-text-inverse);
+    text-shadow: none;
+  }
+
+  /* Restore primary selection on light surfaces nested inside dark sections */
+  .bg-white::selection,
+  .bg-white ::selection,
+  .bg-canvas-secondary::selection,
+  .bg-canvas-secondary ::selection {
+    background-color: var(--color-selection-bg);
+    color: var(--color-selection-text);
+    text-shadow: none;
+  }
+
+  .bg-white::-moz-selection,
+  .bg-white ::-moz-selection,
+  .bg-canvas-secondary::-moz-selection,
+  .bg-canvas-secondary ::-moz-selection {
+    background-color: var(--color-selection-bg);
+    color: var(--color-selection-text);
+    text-shadow: none;
   }
 }
 
