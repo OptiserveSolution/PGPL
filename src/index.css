@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand & Structural Palette (anchored to official Prosperity Growth Partners Ltd. logo) */
+  --color-brand-green: #087943;
+  --color-brand-green-dark: #066236;
+  --color-brand-red: #ED3838;
+  --color-brand-red-accessible: #C82626;
+  --color-forest-deep: #123D2C;
+  --color-forest-surface: #184A36;
+  --color-canvas-main: #FFFFFF;
+  --color-canvas-secondary: #F7F8F5;
+  --color-ink-primary: #202822;
+  --color-ink-secondary: #66736B;
+  --color-line-subtle: #E1E7E2;
+
+  /* Typography */
+  --font-serif: "Libre Baskerville", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Institutional Motion Tokens */
+  --ease-institutional: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-rule: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-reveal: 850ms;
+  --duration-rule: 950ms;
+  --duration-fast: 300ms;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink-primary);
+    background-color: var(--color-canvas-main);
+    scroll-padding-top: 5.5rem;
+  }
+
+  h1,
+  h2,
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  /* Accessible focus indicators */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-brand-green);
+    outline-offset: 2px;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Institutional Editorial Motion (GPU-composited, zero-dependency)            */
+/* -------------------------------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0) scale(0.98);
+  transition:
+    opacity var(--duration-reveal) var(--ease-institutional),
+    transform var(--duration-reveal) var(--ease-institutional),
+    clip-path var(--duration-rule) var(--ease-institutional);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal[data-variant="fade"] {
+  transform: none;
+}
+
+.reveal[data-variant="fade-left"] {
+  transform: translate3d(-32px, 0, 0);
+}
+
+.reveal[data-variant="fade-right"] {
+  transform: translate3d(32px, 0, 0);
+}
+
+.reveal[data-variant="scale-up"] {
+  transform: translate3d(0, 24px, 0) scale(0.93);
+}
+
+.reveal[data-variant="clip"] {
+  opacity: 0.25;
+  transform: scale(1.06);
+  clip-path: inset(10% 0 10% 0);
+}
+
+.reveal[data-variant="rule"],
+.reveal[data-variant="rule-x"] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-rule) var(--ease-rule);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform;
+}
+
+.reveal[data-variant="rule-x-right"] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--duration-rule) var(--ease-rule);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform;
+}
+
+.reveal[data-variant="rule-center"] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: center center;
+  transition: transform var(--duration-rule) var(--ease-rule);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform;
+}
+
+.reveal[data-variant="rule-y"] {
+  opacity: 1;
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 700ms var(--ease-rule);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
+  will-change: auto;
+}
+
+.reveal[data-variant="rule"].is-visible,
+.reveal[data-variant="rule-x"].is-visible,
+.reveal[data-variant="rule-x-right"].is-visible,
+.reveal[data-variant="rule-center"].is-visible {
+  transform: scaleX(1);
+}
+
+.reveal[data-variant="rule-y"].is-visible {
+  transform: scaleY(1);
+}
+
+/* Above-the-fold Hero arrival (never waits for IntersectionObserver) */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-hero-enter {
+  animation: hero-enter 820ms var(--ease-institutional) both;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+/* Continuous scroll-linked hero layers driven by --hero-p (0 to 1) */
+.hero-bg-scrub {
+  transform: translate3d(0, calc(var(--hero-p, 0) * 64px), 0)
+    scale(calc(1.04 + var(--hero-p, 0) * 0.11));
+  will-change: transform;
+}
+
+.hero-copy-scrub {
+  transform: translate3d(0, calc(var(--hero-p, 0) * -42px), 0);
+  opacity: calc(1 - var(--hero-p, 0) * 0.55);
+  will-change: transform, opacity;
+}
+
+.hero-card-scrub {
+  transform: translate3d(0, calc(var(--hero-p, 0) * -68px), 0);
+  will-change: transform;
+}
+
+/* Subtle interactive elevation on institutional cards */
+.card-lift {
+  transition:
+    transform 320ms var(--ease-institutional),
+    box-shadow 320ms var(--ease-institutional),
+    border-color 320ms var(--ease-institutional);
+}
+
+.card-lift:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 18px 42px -18px rgba(18, 61, 44, 0.22);
+}
+
+/* Crisp 3px reading progress indicator inside sticky header */
+.scroll-progress-track {
+  background-color: rgba(225, 231, 226, 0.45);
+}
+
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #087943 0%, #123d2c 75%, #087943 100%);
+  will-change: transform;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes scroll-progress-grow {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .scroll-progress-bar {
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* Sticky header elevation state when scrolled */
+.site-header {
+  transition:
+    background-color 260ms var(--ease-institutional),
+    box-shadow 260ms var(--ease-institutional),
+    border-color 260ms var(--ease-institutional);
+}
+
+.site-header[data-scrolled="true"] {
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 30px -16px rgba(18, 61, 44, 0.16);
+}
+
+/* Shorter travel distance on mobile & compact tablets */
+@media (max-width: 767px) {
+  .reveal {
+    transform: translate3d(0, 20px, 0) scale(0.99);
+  }
+  .reveal[data-variant="fade-left"] {
+    transform: translate3d(-16px, 0, 0);
+  }
+  .reveal[data-variant="fade-right"] {
+    transform: translate3d(16px, 0, 0);
+  }
+  .hero-bg-scrub,
+  .hero-copy-scrub,
+  .hero-card-scrub {
+    transform: none;
+    opacity: 1;
+    will-change: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal,
+  .animate-hero-enter,
+  .scroll-progress-bar,
+  .hero-bg-scrub,
+  .hero-copy-scrub,
+  .hero-card-scrub {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+  .scroll-progress-track {
+    display: none;
+  }
+}
