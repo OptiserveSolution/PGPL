@@ -59,11 +59,11 @@ export function ProfessionalPositions({
       aria-labelledby={`${sectionId}-heading`}
       className={
         isHomepage
-          ? 'bg-white border-b border-line-subtle'
-          : 'bg-canvas-secondary border-b border-line-subtle'
+          ? 'bg-white border-b border-line-subtle overflow-x-clip'
+          : 'bg-canvas-secondary border-b border-line-subtle overflow-x-clip'
       }
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-18 lg:py-24">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-24">
         {/* Section Header */}
         <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-9 border-b border-line-subtle">
           <div className="max-w-[66ch]">
@@ -110,16 +110,16 @@ export function ProfessionalPositions({
               className="card-lift w-full bg-forest-deep text-white border border-forest-deep rounded-[2px] overflow-hidden shadow-[0_1px_2px_rgba(18,61,44,0.08)]"
             >
             {/* Entity Header Bar */}
-            <div className="px-6 sm:px-8 py-3.5 bg-forest-surface border-b border-white/12 flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2.5 min-w-0">
+            <div className="px-4 sm:px-6 lg:px-8 py-3.5 bg-forest-surface border-b border-white/12 flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
                 <Building2 className="w-4 h-4 text-[#C6D6CE] shrink-0" aria-hidden="true" />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#B8CBC1] tabular-nums">
                   01 · Parent Group
                 </span>
-                <span className="text-white/25" aria-hidden="true">
+                <span className="hidden sm:inline text-white/25" aria-hidden="true">
                   |
                 </span>
-                <h3 className="font-editorial text-[16.5px] sm:text-[18px] text-white leading-[1.25]">
+                <h3 className="font-editorial text-[16px] sm:text-[18px] text-white leading-[1.25]">
                   {COMPANY_IDENTITY.parentName}
                 </h3>
               </div>
@@ -224,16 +224,16 @@ export function ProfessionalPositions({
               className="w-full bg-white border border-line-subtle border-t-[3px] border-t-brand-green rounded-[2px] overflow-hidden"
             >
             {/* Entity Header Bar */}
-            <div className="px-6 sm:px-8 py-3.5 bg-canvas-secondary border-b border-line-subtle flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2.5 min-w-0">
+            <div className="px-4 sm:px-6 lg:px-8 py-3.5 bg-canvas-secondary border-b border-line-subtle flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
                 <Building2 className="w-4 h-4 text-brand-green shrink-0" aria-hidden="true" />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-green tabular-nums">
                   02 · Subsidiary / Operating Company
                 </span>
-                <span className="text-line-subtle" aria-hidden="true">
+                <span className="hidden sm:inline text-line-subtle" aria-hidden="true">
                   |
                 </span>
-                <h3 className="font-editorial text-[16.5px] sm:text-[18px] text-ink-primary leading-[1.25]">
+                <h3 className="font-editorial text-[16px] sm:text-[18px] text-ink-primary leading-[1.25]">
                   {COMPANY_IDENTITY.name}
                 </h3>
               </div>
@@ -249,7 +249,7 @@ export function ProfessionalPositions({
                   key={leader.id}
                   variant="fade-up"
                   delay={260 + index * 110}
-                  className={`px-6 sm:px-7 py-7 sm:py-8 flex flex-col justify-between gap-6 transition-colors duration-200 hover:bg-canvas-secondary/50 ${
+                  className={`px-5 md:px-5 lg:px-7 py-7 sm:py-8 flex flex-col justify-between gap-6 transition-colors duration-200 hover:bg-canvas-secondary/50 ${
                     isExecutiveHead ? 'bg-[#FBFDFB]' : 'bg-white'
                   }`}
                 >

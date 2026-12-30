@@ -122,12 +122,12 @@ export function Contact({ prefill }: ContactProps) {
   };
 
   const inputBaseClass =
-    'w-full px-3.5 py-2.5 text-[14.5px] text-ink-primary bg-white border rounded-[2px] transition-colors placeholder:text-ink-secondary/60';
+    'w-full px-3.5 py-3 sm:py-2.5 text-[16px] sm:text-[14.5px] text-ink-primary bg-white border rounded-[2px] transition-colors placeholder:text-ink-secondary/60';
 
   return (
     <section id="contact" aria-labelledby="contact-heading" className="bg-white">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Verified Prosperity Holdings Group Contact Details */}
           <div className="lg:col-span-5">
             <p className="text-[13px] font-semibold text-brand-green tracking-[0.02em] mb-3">
@@ -222,7 +222,7 @@ export function Contact({ prefill }: ContactProps) {
                   {GROUP_CONTACT.grievanceOfficer} (
                   <a
                     href={`mailto:${GROUP_CONTACT.grievanceEmail}`}
-                    className="text-brand-green hover:underline"
+                    className="text-brand-green hover:underline break-all"
                   >
                     {GROUP_CONTACT.grievanceEmail}
                   </a>
@@ -462,11 +462,11 @@ export function Contact({ prefill }: ContactProps) {
                 </div>
 
                 {/* Submit Controls */}
-                <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+                <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-4">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark disabled:opacity-60 transition-colors rounded-[2px] cursor-pointer whitespace-nowrap"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark disabled:opacity-60 transition-colors rounded-[2px] cursor-pointer whitespace-nowrap"
                   >
                     {isSubmitting ? (
                       <>
@@ -512,10 +512,10 @@ export function Contact({ prefill }: ContactProps) {
                     , open your email client below or copy the formatted enquiry text.
                   </p>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-3">
+                  <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <a
                       href={outcome.mailtoUrl}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-[13.5px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px] whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] text-[13.5px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px] whitespace-nowrap"
                     >
                       <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                       Open Pre-Filled Email
@@ -524,7 +524,7 @@ export function Contact({ prefill }: ContactProps) {
                     <button
                       type="button"
                       onClick={handleCopySummary}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-[13.5px] font-semibold text-ink-primary bg-white border border-line-subtle hover:border-ink-primary transition-colors rounded-[2px] cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-[13.5px] font-semibold text-ink-primary bg-white border border-line-subtle hover:border-ink-primary transition-colors rounded-[2px] cursor-pointer whitespace-nowrap"
                     >
                       {copied ? (
                         <>
@@ -542,7 +542,7 @@ export function Contact({ prefill }: ContactProps) {
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="px-3 py-2.5 text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer whitespace-nowrap"
+                      className="px-3 py-2.5 min-h-[44px] text-[13px] font-medium text-ink-secondary hover:text-ink-primary transition-colors cursor-pointer whitespace-nowrap"
                     >
                       Clear Form
                     </button>
@@ -577,10 +577,10 @@ export function Contact({ prefill }: ContactProps) {
                   <p className="mt-1.5 text-[13.5px] leading-[1.68] text-ink-secondary">
                     {outcome.errorMessage}
                   </p>
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <a
                       href={outcome.mailtoUrl}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-[13.5px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px] whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] text-[13.5px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px] whitespace-nowrap"
                     >
                       <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                       Send via Email Instead
@@ -588,7 +588,7 @@ export function Contact({ prefill }: ContactProps) {
                     <button
                       type="button"
                       onClick={handleCopySummary}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-[13.5px] font-semibold text-ink-primary bg-white border border-line-subtle hover:border-ink-primary transition-colors rounded-[2px] cursor-pointer whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-[13.5px] font-semibold text-ink-primary bg-white border border-line-subtle hover:border-ink-primary transition-colors rounded-[2px] cursor-pointer whitespace-nowrap"
                     >
                       <Copy className="w-4 h-4 shrink-0" aria-hidden="true" />
                       {copied ? 'Enquiry Copied' : 'Copy Enquiry Text'}

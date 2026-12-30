@@ -32,7 +32,7 @@ export function InvestorRelationsPage({
 
       {/* Regulatory Disclosures & Investor FAQs */}
       <section aria-labelledby="ir-faq-heading" className="bg-white">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-24">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
             <div className="lg:col-span-5">
               <p className="text-[13px] font-semibold text-brand-green tracking-[0.02em] mb-3">
@@ -76,9 +76,9 @@ export function InvestorRelationsPage({
                       aria-expanded={isOpen}
                       aria-controls={`faq-panel-${index}`}
                       onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                      className="w-full text-left flex items-start justify-between gap-4 cursor-pointer py-1"
+                      className="w-full min-h-[44px] text-left flex items-start justify-between gap-4 cursor-pointer py-1.5"
                     >
-                      <span className="text-[16.5px] font-semibold text-ink-primary leading-[1.4]">
+                      <span className="text-[16px] sm:text-[16.5px] font-semibold text-ink-primary leading-[1.4]">
                         {faq.question}
                       </span>
                       <ChevronDown
@@ -92,7 +92,7 @@ export function InvestorRelationsPage({
                     {isOpen && (
                       <div
                         id={`faq-panel-${index}`}
-                        className="mt-3 pr-8 text-[14.5px] leading-[1.74] text-ink-secondary"
+                        className="mt-3 pr-2 sm:pr-8 text-[14.5px] leading-[1.74] text-ink-secondary"
                       >
                         {faq.answer}
                       </div>

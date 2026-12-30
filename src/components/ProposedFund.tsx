@@ -10,9 +10,9 @@ export function ProposedFund() {
       aria-labelledby="proposed-fund-heading"
       className="bg-forest-deep text-white overflow-hidden"
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-28">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-28">
         {/* Top Editorial Header */}
-        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 pb-12">
+        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 pb-10 sm:pb-12">
           <div className="lg:col-span-7">
             <div className="flex items-center gap-3 mb-4">
               <ScrollReveal variant="rule-x" className="h-[2px] w-7 bg-brand-red shrink-0" />
@@ -44,7 +44,7 @@ export function ProposedFund() {
             <p className="text-[13px] font-medium text-[#B8CBC1] tracking-[0.02em]">
               {targetArba.label}
             </p>
-            <p className="mt-3 font-editorial text-[clamp(2.25rem,4vw,3.4rem)] leading-[1.1] text-white tabular-nums">
+            <p className="mt-3 font-editorial text-[clamp(1.95rem,4vw,3.4rem)] leading-[1.1] text-white tabular-nums">
               {targetArba.value}
             </p>
             {targetArba.note && (
@@ -58,7 +58,7 @@ export function ProposedFund() {
             <p className="text-[13px] font-medium text-[#B8CBC1] tracking-[0.02em]">
               {targetBillion.label}
             </p>
-            <p className="mt-3 font-editorial text-[clamp(2.25rem,4vw,3.4rem)] leading-[1.1] text-white tabular-nums">
+            <p className="mt-3 font-editorial text-[clamp(1.95rem,4vw,3.4rem)] leading-[1.1] text-white tabular-nums">
               {targetBillion.value}
             </p>
             {targetBillion.note && (

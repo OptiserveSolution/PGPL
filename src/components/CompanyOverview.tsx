@@ -8,10 +8,10 @@ export function CompanyOverview() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="bg-canvas-secondary border-b border-line-subtle"
+      className="bg-canvas-secondary border-b border-line-subtle overflow-x-clip"
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-28">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-28">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Editorial Narrative Column */}
           <ScrollReveal variant="fade-left" className="lg:col-span-7">
             <p className="text-[13px] font-semibold text-brand-green tracking-[0.02em] mb-3">

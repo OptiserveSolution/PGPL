@@ -30,8 +30,8 @@ export function HomePage({ onNavigate, onInvestorEnquiry }: HomePageProps) {
       <Hero onNavigate={onNavigate} onInvestorEnquiry={onInvestorEnquiry} />
 
       {/* Corporate Introduction & Mandate Snapshot */}
-      <section aria-labelledby="home-about-heading" className="bg-canvas-secondary border-b border-line-subtle">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-24">
+      <section aria-labelledby="home-about-heading" className="bg-canvas-secondary border-b border-line-subtle overflow-x-clip">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <ScrollReveal variant="fade-left" className="lg:col-span-5">
               <p className="text-[13px] font-semibold text-brand-green tracking-[0.02em] mb-3">
@@ -69,7 +69,7 @@ export function HomePage({ onNavigate, onInvestorEnquiry }: HomePageProps) {
             </ScrollReveal>
 
             <ScrollReveal variant="fade-right" delay={100} className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-line-subtle pt-8 lg:pt-0 lg:pl-12">
-              <div className="flex items-baseline justify-between gap-4 pb-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 pb-5">
                 <h3 className="text-[14px] font-semibold text-ink-primary">
                   Mandate Scope &amp; Platform Readiness
                 </h3>
@@ -119,8 +119,8 @@ export function HomePage({ onNavigate, onInvestorEnquiry }: HomePageProps) {
       </section>
 
       {/* Proposed Flagship Fund Highlight Band */}
-      <section aria-labelledby="home-fund-heading" className="bg-forest-deep text-white">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-18 lg:py-22">
+      <section aria-labelledby="home-fund-heading" className="bg-forest-deep text-white overflow-x-clip">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-22">
           <ScrollReveal variant="fade-up" className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-10">
             <div className="lg:col-span-7">
               <div className="flex items-center gap-3 mb-4">
@@ -152,7 +152,7 @@ export function HomePage({ onNavigate, onInvestorEnquiry }: HomePageProps) {
           <ScrollReveal variant="rule-x" delay={120} className="h-px w-full bg-white/20" />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            <ScrollReveal variant="scale-up" delay={100} className="py-7 lg:pr-6">
+            <ScrollReveal variant="scale-up" delay={100} className="py-7 sm:pr-6">
               <p className="text-[12.5px] text-[#B8CBC1]">Targeted Fund Size</p>
               <p className="mt-2 font-editorial text-[28px] text-white tabular-nums">
                 <AnimatedCounter target={2} prefix="NPR " suffix=" Arba" durationMs={1150} />
@@ -166,7 +166,7 @@ export function HomePage({ onNavigate, onInvestorEnquiry }: HomePageProps) {
               </p>
               <p className="mt-1 text-[12.5px] text-[#C6D6CE]">Intended enterprise mandate</p>
             </ScrollReveal>
-            <ScrollReveal variant="scale-up" delay={260} className="py-7 border-t lg:border-t-0 lg:border-l border-white/15 lg:px-6">
+            <ScrollReveal variant="scale-up" delay={260} className="py-7 border-t lg:border-t-0 lg:border-l border-white/15 sm:pr-6 lg:px-6">
               <p className="text-[12.5px] text-[#B8CBC1]">Regulatory Status</p>
               <p className="mt-2 text-[17px] font-semibold text-white">
                 SEBON Application Submitted
@@ -198,12 +198,12 @@ export function HomePage({ onNavigate, onInvestorEnquiry }: HomePageProps) {
       <ProfessionalPositions variant="homepage" onNavigate={onNavigate} />
 
       {/* News & Investor Relations Gateway */}
-      <section aria-labelledby="home-gateway-heading" className="bg-canvas-secondary">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <section aria-labelledby="home-gateway-heading" className="bg-canvas-secondary overflow-x-clip">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Latest Verified Announcements */}
             <ScrollReveal className="lg:col-span-7">
-              <div className="flex items-baseline justify-between gap-4 pb-5 border-b border-line-subtle">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 pb-5 border-b border-line-subtle">
                 <h2
                   id="home-gateway-heading"
                   className="font-editorial text-[24px] text-ink-primary"
@@ -277,7 +277,7 @@ export function HomePage({ onNavigate, onInvestorEnquiry }: HomePageProps) {
                 </a>
               </div>
 
-              <div className="mt-6 pt-5 border-t border-line-subtle flex items-center justify-between text-[13.5px]">
+              <div className="mt-6 pt-5 border-t border-line-subtle flex flex-wrap items-center justify-between gap-2 text-[13.5px]">
                 <span className="text-ink-secondary">Interested in joining our team?</span>
                 <a
                   href="/careers"

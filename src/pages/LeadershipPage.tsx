@@ -35,11 +35,11 @@ export function LeadershipPage({ onNavigate }: LeadershipPageProps) {
 
       {/* Interactive Scope Filter Bar */}
       <section aria-label="Filter leadership directory" className="bg-white border-b border-line-subtle">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-6 flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-5 sm:py-6 flex flex-wrap items-center justify-between gap-4">
           <div
             role="tablist"
             aria-label="Leadership scope filter"
-            className="inline-flex flex-wrap items-center gap-1 p-1 bg-canvas-secondary border border-line-subtle rounded-[2px]"
+            className="flex flex-wrap items-center gap-1 p-1 w-full sm:w-auto bg-canvas-secondary border border-line-subtle rounded-[2px]"
           >
             {(
               [
@@ -56,7 +56,7 @@ export function LeadershipPage({ onNavigate }: LeadershipPageProps) {
                   type="button"
                   aria-selected={selected}
                   onClick={() => setActiveFilter(tab.id)}
-                  className={`px-4 py-2 text-[13px] font-semibold transition-colors rounded-[2px] cursor-pointer whitespace-nowrap ${
+                  className={`px-3 sm:px-4 py-2 min-h-[40px] text-[12.5px] sm:text-[13px] font-semibold transition-colors rounded-[2px] cursor-pointer text-left sm:whitespace-nowrap ${
                     selected
                       ? 'bg-forest-deep text-white'
                       : 'text-ink-secondary hover:text-ink-primary'
@@ -89,7 +89,7 @@ export function LeadershipPage({ onNavigate }: LeadershipPageProps) {
           aria-labelledby="group-leadership-heading"
           className="bg-white border-b border-line-subtle"
         >
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-16 lg:py-22">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-16 lg:py-22">
             <div className="max-w-[74ch] pb-10 border-b border-line-subtle">
               <p className="text-[13px] font-semibold text-brand-green tracking-[0.02em] mb-2">
                 01 · Parent Holding Company Stewardship
@@ -115,7 +115,7 @@ export function LeadershipPage({ onNavigate }: LeadershipPageProps) {
                 className="scroll-mt-24 mt-10 bg-canvas-secondary border border-line-subtle border-l-[3px] border-l-forest-deep p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
               >
                 <div className="lg:col-span-4">
-                  <div className="aspect-[4/4] bg-white border border-line-subtle overflow-hidden max-w-[360px]">
+                  <div className="aspect-[4/4] bg-white border border-line-subtle overflow-hidden max-w-[360px] mx-auto lg:mx-0">
                     <ResilientImage
                       src={chairmanGhimire.portraitSrc}
                       alt={chairmanGhimire.portraitAlt}
@@ -161,7 +161,7 @@ export function LeadershipPage({ onNavigate }: LeadershipPageProps) {
               <p className="text-[12px] font-semibold uppercase tracking-[0.11em] text-ink-secondary mb-6">
                 Senior Group Executive &amp; Investment Oversight
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                 {otherGroupLeaders.map((leader) => (
                   <article
                     key={leader.id}
@@ -208,7 +208,7 @@ export function LeadershipPage({ onNavigate }: LeadershipPageProps) {
           aria-labelledby="pgp-board-heading"
           className="bg-canvas-secondary border-b border-line-subtle"
         >
-          <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-16 lg:py-22">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-16 lg:py-22">
             <div className="max-w-[70ch] pb-10 border-b border-line-subtle">
               <p className="text-[13px] font-semibold text-brand-green tracking-[0.02em] mb-2">
                 02 · Subsidiary / Operating Company
@@ -225,7 +225,7 @@ export function LeadershipPage({ onNavigate }: LeadershipPageProps) {
               </p>
             </div>
 
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {pgpLeaders.map((leader) => (
                 <article
                   key={leader.id}

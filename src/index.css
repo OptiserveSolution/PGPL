@@ -32,6 +32,17 @@
     color: var(--color-ink-primary);
     background-color: var(--color-canvas-main);
     scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  img,
+  video,
+  svg {
+    max-width: 100%;
   }
 
   h1,
@@ -247,6 +258,10 @@
   .reveal[data-variant="fade-right"] {
     transform: translate3d(16px, 0, 0);
   }
+}
+
+/* Disable continuous scroll-linked hero transforms below desktop breakpoint (matches useScrollScrub desktopOnly) */
+@media (max-width: 1023px) {
   .hero-bg-scrub,
   .hero-copy-scrub,
   .hero-card-scrub {

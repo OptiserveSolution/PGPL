@@ -43,7 +43,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <CompanyOverview />
 
       <section aria-labelledby="affiliation-heading" className="bg-white">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-24">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-24">
           <div className="max-w-[66ch] mb-12">
             <p className="text-[13px] font-semibold text-brand-green tracking-[0.02em] mb-3">
               Strategic Role Within the Group
@@ -79,14 +79,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center gap-4">
+          <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
             <a
               href="/leadership"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/leadership');
               }}
-              className="inline-flex items-center gap-2 px-6 py-3 text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px]"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px]"
             >
               Meet Our Leadership
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -97,7 +97,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 e.preventDefault();
                 onNavigate('/investment-strategy');
               }}
-              className="inline-flex items-center gap-2 px-6 py-3 text-[14px] font-semibold text-forest-deep bg-white border border-forest-deep hover:bg-forest-deep hover:text-white transition-colors rounded-[2px]"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] text-[14px] font-semibold text-forest-deep bg-white border border-forest-deep hover:bg-forest-deep hover:text-white transition-colors rounded-[2px]"
             >
               Explore Investment Strategy
             </a>

@@ -44,10 +44,10 @@ export function Footer({
 
   return (
     <footer className="bg-forest-deep text-white border-t border-white/15">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 pt-16 pb-10 lg:pt-20 lg:pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/15">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-12 pb-8 sm:pt-16 sm:pb-10 lg:pt-20 lg:pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-14 border-b border-white/15">
           {/* Brand Column */}
-          <div className="lg:col-span-4">
+          <div className="sm:col-span-2 lg:col-span-4">
             <a
               href="/"
               onClick={(e) => handleLink('/', e)}
@@ -167,7 +167,7 @@ export function Footer({
         </div>
 
         {/* Bottom Legal Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[13px] text-[#B8CBC1]">
+        <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-[13px] text-[#B8CBC1]">
           <p>
             © {currentYear} {COMPANY_IDENTITY.name} All rights reserved.
           </p>
@@ -176,21 +176,21 @@ export function Footer({
             <button
               type="button"
               onClick={() => onOpenLegal('privacy')}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="py-1 hover:text-white transition-colors cursor-pointer"
             >
               Privacy Policy
             </button>
             <button
               type="button"
               onClick={() => onOpenLegal('terms')}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="py-1 hover:text-white transition-colors cursor-pointer"
             >
               Terms of Use
             </button>
             <button
               type="button"
               onClick={() => onOpenLegal('disclaimer')}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="py-1 hover:text-white transition-colors cursor-pointer"
             >
               Disclaimer
             </button>

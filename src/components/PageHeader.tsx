@@ -21,9 +21,9 @@ export function PageHeader({
 }: PageHeaderProps) {
   return (
     <section className="bg-canvas-secondary border-b border-line-subtle overflow-hidden">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-20">
-        <nav aria-label="Breadcrumb" style={delay(0)} className="animate-hero-enter mb-6">
-          <ol className="flex items-center gap-2 text-[13px] text-ink-secondary">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-10 sm:py-14 lg:py-20">
+        <nav aria-label="Breadcrumb" style={delay(0)} className="animate-hero-enter mb-5 sm:mb-6">
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-ink-secondary">
             <li>
               <a
                 href="/"
@@ -54,14 +54,14 @@ export function PageHeader({
 
         <h1
           style={delay(120)}
-          className="animate-hero-enter font-editorial text-[clamp(2rem,3.4vw,3rem)] leading-[1.2] tracking-[-0.015em] text-ink-primary text-balance max-w-[26ch]"
+          className="animate-hero-enter font-editorial text-[clamp(1.75rem,3.4vw,3rem)] leading-[1.2] tracking-[-0.015em] text-ink-primary text-balance max-w-[26ch]"
         >
           {title}
         </h1>
 
         <p
           style={delay(190)}
-          className="animate-hero-enter mt-5 text-[16px] leading-[1.74] text-ink-secondary max-w-[66ch]"
+          className="animate-hero-enter mt-4 sm:mt-5 text-[15px] sm:text-[16px] leading-[1.74] text-ink-secondary max-w-[66ch]"
         >
           {description}
         </p>

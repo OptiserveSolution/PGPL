@@ -24,7 +24,7 @@ export function FundsPage({ onNavigate, onInvestorEnquiry }: FundsPageProps) {
 
       {/* Regulatory Progression Roadmap */}
       <section aria-labelledby="roadmap-heading" className="bg-white border-b border-line-subtle">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-24">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-24">
           <div className="max-w-[66ch] pb-10 border-b border-line-subtle">
             <p className="text-[13px] font-semibold text-brand-green tracking-[0.02em] mb-3">
               Regulatory Licensing Progression
@@ -79,7 +79,7 @@ export function FundsPage({ onNavigate, onInvestorEnquiry }: FundsPageProps) {
             })}
           </ol>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
             <button
               type="button"
               onClick={() =>
@@ -88,7 +88,7 @@ export function FundsPage({ onNavigate, onInvestorEnquiry }: FundsPageProps) {
                   'Proposed Prosperity Growth Fund I — Institutional Overview Request'
                 )
               }
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px] cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px] cursor-pointer"
             >
               Request Institutional Overview
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -99,7 +99,7 @@ export function FundsPage({ onNavigate, onInvestorEnquiry }: FundsPageProps) {
                 e.preventDefault();
                 onNavigate('/governance');
               }}
-              className="inline-flex items-center justify-center px-6 py-3.5 text-[14px] font-semibold text-forest-deep bg-white border border-forest-deep hover:bg-forest-deep hover:text-white transition-colors rounded-[2px]"
+              className="inline-flex items-center justify-center px-6 py-3.5 min-h-[48px] text-[14px] font-semibold text-forest-deep bg-white border border-forest-deep hover:bg-forest-deep hover:text-white transition-colors rounded-[2px]"
             >
               Review Governance &amp; Compliance
             </a>

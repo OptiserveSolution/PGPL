@@ -72,6 +72,26 @@ export function Header({ currentRoute, onNavigate, onInvestorEnquiry }: HeaderPr
     };
   }, []);
 
+  // Close mobile drawer when resizing to desktop and lock body scroll while open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [mobileMenuOpen]);
+
   const handleLinkClick = (route: PageRoute, event: React.MouseEvent) => {
     event.preventDefault();
     setOpenDropdown(null);
@@ -96,13 +116,13 @@ export function Header({ currentRoute, onNavigate, onInvestorEnquiry }: HeaderPr
       data-scrolled={isScrolled ? 'true' : 'false'}
       className="site-header sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-line-subtle"
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 h-16 lg:h-[76px] flex items-center justify-between gap-6 lg:gap-8">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 h-16 lg:h-[76px] flex items-center justify-between gap-3 sm:gap-4 lg:gap-4 xl:gap-8">
         {/* Zone 1: Official Company Emblem & Brand Name */}
         <a
           href="/"
           onClick={(e) => handleLinkClick('/', e)}
           aria-label={`${COMPANY_IDENTITY.name} — Home`}
-          className="inline-flex items-center gap-3 shrink-0 py-1 whitespace-nowrap"
+          className="inline-flex items-center gap-2.5 sm:gap-3 shrink-0 py-1 whitespace-nowrap"
         >
           <img
             src={COMPANY_ASSETS.emblem}
@@ -111,13 +131,13 @@ export function Header({ currentRoute, onNavigate, onInvestorEnquiry }: HeaderPr
             width={42}
             height={42}
             decoding="async"
-            className="h-9 lg:h-11 w-auto object-contain shrink-0"
+            className="h-9 lg:h-10 xl:h-11 w-auto object-contain shrink-0"
           />
           <span className="flex flex-col leading-none">
-            <span className="text-[17px] lg:text-[18px] font-bold tracking-[-0.015em] text-brand-red leading-[1.08]">
+            <span className="text-[15.5px] sm:text-[17px] lg:text-[17px] xl:text-[18px] font-bold tracking-[-0.015em] text-brand-red leading-[1.08]">
               Prosperity
             </span>
-            <span className="text-[11.5px] lg:text-[12.5px] font-semibold tracking-[0.01em] text-brand-green leading-[1.15]">
+            <span className="text-[10.5px] sm:text-[11.5px] lg:text-[11.5px] xl:text-[12.5px] font-semibold tracking-[0.01em] text-brand-green leading-[1.15]">
               Growth Partners Ltd.
             </span>
           </span>
@@ -127,7 +147,7 @@ export function Header({ currentRoute, onNavigate, onInvestorEnquiry }: HeaderPr
         <nav
           ref={navRef}
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-6 xl:gap-7"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 2xl:gap-7"
         >
           {/* About Dropdown */}
           <div className="relative">
@@ -138,7 +158,7 @@ export function Header({ currentRoute, onNavigate, onInvestorEnquiry }: HeaderPr
               onClick={() =>
                 setOpenDropdown((prev) => (prev === 'about' ? null : 'about'))
               }
-              className={`inline-flex items-center gap-1 py-1 text-[14px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1 py-1 text-[13px] xl:text-[14px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                 isAboutActive
                   ? 'text-brand-green'
                   : 'text-ink-primary hover:text-brand-green'
@@ -197,7 +217,7 @@ export function Header({ currentRoute, onNavigate, onInvestorEnquiry }: HeaderPr
                   prev === 'investments' ? null : 'investments'
                 )
               }
-              className={`inline-flex items-center gap-1 py-1 text-[14px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1 py-1 text-[13px] xl:text-[14px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
                 isInvestmentsActive
                   ? 'text-brand-green'
                   : 'text-ink-primary hover:text-brand-green'
@@ -254,7 +274,7 @@ export function Header({ currentRoute, onNavigate, onInvestorEnquiry }: HeaderPr
                 href={item.route}
                 aria-current={active ? 'page' : undefined}
                 onClick={(e) => handleLinkClick(item.route, e)}
-                className={`relative py-1 text-[14px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-brand-green after:transition-all after:duration-200 ${
+                className={`relative py-1 text-[13px] xl:text-[14px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1.5px] after:bg-brand-green after:transition-all after:duration-200 ${
                   active
                     ? 'text-brand-green after:w-full'
                     : 'text-ink-primary hover:text-brand-green after:w-0 hover:after:w-full'
@@ -271,7 +291,7 @@ export function Header({ currentRoute, onNavigate, onInvestorEnquiry }: HeaderPr
           <button
             type="button"
             onClick={handleEnquiryClick}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold tracking-[0.01em] text-white bg-brand-green hover:bg-brand-green-dark transition-colors duration-150 rounded-[2px] whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden sm:inline-flex items-center justify-center px-3.5 xl:px-5 py-2.5 text-[12.5px] xl:text-[13px] font-semibold tracking-[0.01em] text-white bg-brand-green hover:bg-brand-green-dark transition-colors duration-150 rounded-[2px] whitespace-nowrap shrink-0 cursor-pointer min-h-[40px]"
           >
             Investor Enquiries
           </button>
@@ -297,11 +317,11 @@ export function Header({ currentRoute, onNavigate, onInvestorEnquiry }: HeaderPr
       {mobileMenuOpen && (
         <div
           id="mobile-navigation-drawer"
-          className="lg:hidden bg-white border-t border-line-subtle max-h-[calc(100vh-4rem)] overflow-y-auto"
+          className="lg:hidden bg-white border-t border-line-subtle max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain shadow-[0_12px_32px_rgba(18,61,44,0.12)]"
         >
           <nav
             aria-label="Mobile navigation"
-            className="max-w-[1280px] mx-auto px-5 sm:px-8 py-4 flex flex-col"
+            className="max-w-[1280px] mx-auto px-4 sm:px-6 py-4 flex flex-col"
           >
             {MOBILE_ALL_LINKS.map((route) => {
               const meta = ROUTE_CATALOG[route];

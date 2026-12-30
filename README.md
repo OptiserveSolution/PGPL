@@ -1,20 +1,32 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Prosperity Growth Partners Ltd.
 
-# Run and deploy your AI Studio app
+Corporate website for **Prosperity Growth Partners Ltd.**, a private equity and venture capital-focused company under Prosperity Holdings Ltd. in Nepal.
 
-This contains everything you need to run your app locally.
+## Local Development
 
-View your app in AI Studio: https://ai.studio/apps/41389c14-cbe5-4438-8652-fc8b79a56ee6
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
+**Prerequisites:** Node.js (LTS recommended)
 
 1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+   ```bash
+   npm install
+   ```
+2. Start the development server:
+   ```bash
+   npm run dev
+   ```
+3. Run type checking and build for production:
+   ```bash
+   npm run lint
+   npm run build
+   ```
+4. Run unit tests:
+   ```bash
+   npx tsx --test src/utils/*.test.ts
+   ```
+
+## Environment Variables
+
+Copy `.env.example` to `.env.local` if you need to configure optional settings:
+
+- `VITE_CONTACT_FORM_ENDPOINT` — optional endpoint for submitting the Contact form. When unset, the form validates enquiries and opens a pre-addressed email draft.
+- `VITE_SITE_URL` — optional canonical site URL for SEO metadata.

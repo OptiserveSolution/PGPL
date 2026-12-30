@@ -59,19 +59,19 @@ export function Hero({ onNavigate, onInvestorEnquiry }: HeroProps) {
       </div>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 lg:pt-20 pb-12 sm:pb-16 lg:pb-20">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 pt-8 sm:pt-12 lg:pt-20 pb-10 sm:pb-14 lg:pb-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
           {/* Left Editorial Column */}
-          <div className="hero-copy-scrub lg:col-span-7 flex flex-col justify-center">
+          <div className="hero-copy-scrub lg:col-span-7 flex flex-col justify-center min-w-0">
             <div
               style={heroDelay(0)}
-              className="animate-hero-enter inline-flex items-center gap-2.5 self-start px-3.5 py-1.5 rounded-full bg-canvas-secondary/95 border border-line-subtle backdrop-blur-xs mb-6"
+              className="animate-hero-enter inline-flex items-center gap-2.5 self-start max-w-full px-3.5 py-1.5 rounded-full bg-canvas-secondary/95 border border-line-subtle backdrop-blur-xs mb-5 sm:mb-6"
             >
               <span
                 className="w-1.5 h-1.5 rounded-full bg-brand-red shrink-0"
                 aria-hidden="true"
               />
-              <p className="text-[12px] sm:text-[12.5px] font-semibold text-ink-secondary tracking-[0.015em]">
+              <p className="text-[11.5px] sm:text-[12.5px] font-semibold text-ink-secondary tracking-[0.015em]">
                 Private Equity &amp; Venture Capital · Kathmandu,&nbsp;Nepal
               </p>
             </div>
@@ -79,7 +79,7 @@ export function Hero({ onNavigate, onInvestorEnquiry }: HeroProps) {
             <h1
               id="hero-heading"
               style={heroDelay(70)}
-              className="animate-hero-enter font-editorial text-[clamp(2.25rem,3.85vw,3.55rem)] leading-[1.16] tracking-[-0.018em] text-ink-primary text-balance max-w-[16ch]"
+              className="animate-hero-enter font-editorial text-[clamp(1.95rem,3.85vw,3.55rem)] leading-[1.16] tracking-[-0.018em] text-ink-primary text-balance max-w-[16ch]"
             >
               Investing in Growth.{' '}
               <span className="block sm:inline">
@@ -100,12 +100,12 @@ export function Hero({ onNavigate, onInvestorEnquiry }: HeroProps) {
             {/* Primary & Secondary CTAs */}
             <div
               style={heroDelay(210)}
-              className="animate-hero-enter mt-8 flex flex-wrap items-center gap-3.5"
+              className="animate-hero-enter mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5"
             >
               <a
                 href="/investment-strategy"
                 onClick={handleLinkClick('/investment-strategy')}
-                className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors duration-150 rounded-[2px] whitespace-nowrap shadow-[0_2px_10px_rgba(8,121,67,0.16)]"
+                className="group inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[48px] text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors duration-150 rounded-[2px] whitespace-nowrap shadow-[0_2px_10px_rgba(8,121,67,0.16)]"
               >
                 Explore Investment Strategy
                 <ArrowRight
@@ -122,7 +122,7 @@ export function Hero({ onNavigate, onInvestorEnquiry }: HeroProps) {
                     'Investor Enquiry — Prosperity Growth Partners Ltd.'
                   )
                 }
-                className="inline-flex items-center justify-center px-6 py-3.5 text-[14px] font-semibold text-forest-deep bg-white/95 border border-forest-deep hover:bg-forest-deep hover:text-white transition-colors duration-150 rounded-[2px] whitespace-nowrap cursor-pointer"
+                className="inline-flex items-center justify-center px-6 py-3.5 min-h-[48px] text-[14px] font-semibold text-forest-deep bg-white/95 border border-forest-deep hover:bg-forest-deep hover:text-white transition-colors duration-150 rounded-[2px] whitespace-nowrap cursor-pointer"
               >
                 Investor Enquiries
               </button>
@@ -131,9 +131,9 @@ export function Hero({ onNavigate, onInvestorEnquiry }: HeroProps) {
             {/* Verified Institutional Fact Strip */}
             <div
               style={heroDelay(280)}
-              className="animate-hero-enter mt-9 max-w-[650px] bg-white/88 backdrop-blur-sm border border-line-subtle rounded-[2px] px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 shadow-[0_6px_24px_rgba(18,61,44,0.04)]"
+              className="animate-hero-enter mt-8 sm:mt-9 w-full max-w-[650px] bg-white/88 backdrop-blur-sm border border-line-subtle rounded-[2px] px-4 sm:px-5 py-4 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 shadow-[0_6px_24px_rgba(18,61,44,0.04)]"
             >
-              <div>
+              <div className="min-w-0">
                 <p className="text-[11.5px] font-medium text-ink-secondary">
                   Parent Company
                 </p>
@@ -141,7 +141,7 @@ export function Hero({ onNavigate, onInvestorEnquiry }: HeroProps) {
                   {COMPANY_IDENTITY.parentName}
                 </p>
               </div>
-              <div className="sm:border-l sm:border-line-subtle sm:pl-5">
+              <div className="min-w-0 border-t sm:border-t-0 sm:border-l border-line-subtle pt-3 sm:pt-0 sm:pl-5">
                 <p className="text-[11.5px] font-medium text-ink-secondary">
                   Regulatory Filing
                 </p>
@@ -149,7 +149,7 @@ export function Hero({ onNavigate, onInvestorEnquiry }: HeroProps) {
                   SEBON Application Submitted
                 </p>
               </div>
-              <div className="sm:border-l sm:border-line-subtle sm:pl-5">
+              <div className="min-w-0 border-t sm:border-t-0 sm:border-l border-line-subtle pt-3 sm:pt-0 sm:pl-5">
                 <p className="text-[11.5px] font-medium text-ink-secondary">
                   Published Stage
                 </p>
@@ -182,7 +182,7 @@ export function Hero({ onNavigate, onInvestorEnquiry }: HeroProps) {
             </figure>
 
             {/* Single Restrained Pre-Licensing Fund Highlight Card (Desktop + Mobile) */}
-            <div className="hero-card-scrub mt-4 lg:mt-0 w-full lg:max-w-[280px]">
+            <div className="hero-card-scrub mt-4 lg:mt-0 w-full sm:max-w-[360px] lg:max-w-[280px]">
               <a
                 href="/funds"
                 onClick={handleLinkClick('/funds')}

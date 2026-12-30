@@ -23,7 +23,7 @@ export function InvestmentStrategyPage({
       />
 
       <section aria-labelledby="strategy-pillars-heading" className="bg-white border-b border-line-subtle">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-24">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-24">
           <h2 id="strategy-pillars-heading" className="sr-only">
             Investment Pillars and Intended Criteria
           </h2>
@@ -85,14 +85,14 @@ export function InvestmentStrategyPage({
             </p>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-10 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
             <a
               href="/funds"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/funds');
               }}
-              className="inline-flex items-center gap-2 px-6 py-3.5 text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px]"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px]"
             >
               Explore Proposed Growth Fund I
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -106,7 +106,7 @@ export function InvestmentStrategyPage({
                   'Enterprise & Strategic Partnership Enquiry — Prosperity Growth Partners Ltd.'
                 )
               }
-              className="inline-flex items-center justify-center px-6 py-3.5 text-[14px] font-semibold text-forest-deep bg-white border border-forest-deep hover:bg-forest-deep hover:text-white transition-colors rounded-[2px] cursor-pointer"
+              className="inline-flex items-center justify-center px-6 py-3.5 min-h-[48px] text-[14px] font-semibold text-forest-deep bg-white border border-forest-deep hover:bg-forest-deep hover:text-white transition-colors rounded-[2px] cursor-pointer"
             >
               Enterprise &amp; Partner Enquiries
             </button>

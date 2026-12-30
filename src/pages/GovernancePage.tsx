@@ -23,7 +23,7 @@ export function GovernancePage({ onNavigate }: GovernancePageProps) {
 
       {/* Formal Grievance Redressal & Regulatory Accountability */}
       <section aria-labelledby="grievance-heading" className="bg-white">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-20 lg:py-24">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-6">
               <p className="text-[13px] font-semibold text-brand-green tracking-[0.02em] mb-3">

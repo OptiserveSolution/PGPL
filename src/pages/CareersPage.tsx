@@ -64,7 +64,7 @@ export function CareersPage({ onNavigate }: CareersPageProps) {
   };
 
   const inputBase =
-    'w-full px-3.5 py-2.5 text-[14.5px] text-ink-primary bg-white border rounded-[2px] transition-colors placeholder:text-ink-secondary/60';
+    'w-full px-3.5 py-3 sm:py-2.5 text-[16px] sm:text-[14.5px] text-ink-primary bg-white border rounded-[2px] transition-colors placeholder:text-ink-secondary/60';
 
   return (
     <>
@@ -78,7 +78,7 @@ export function CareersPage({ onNavigate }: CareersPageProps) {
 
       {/* Current Verified Openings Status */}
       <section aria-labelledby="openings-heading" className="bg-white border-b border-line-subtle">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-16 lg:py-20">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div className="lg:col-span-5">
               <p className="text-[13px] font-semibold text-brand-green tracking-[0.02em] mb-3">
@@ -99,7 +99,7 @@ export function CareersPage({ onNavigate }: CareersPageProps) {
                   Group Careers Desk:{' '}
                   <a
                     href={`mailto:${CAREERS_INFO.careersEmail}`}
-                    className="font-semibold text-brand-green hover:underline"
+                    className="font-semibold text-brand-green hover:underline break-all"
                   >
                     {CAREERS_INFO.careersEmail}
                   </a>
@@ -139,7 +139,7 @@ export function CareersPage({ onNavigate }: CareersPageProps) {
 
       {/* Working Principles + Talent Pool Expression of Interest */}
       <section aria-labelledby="talent-pool-heading" className="bg-canvas-secondary">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-18 lg:py-24">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-14 sm:py-18 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
             {/* Values */}
             <div className="lg:col-span-5">
@@ -342,7 +342,7 @@ export function CareersPage({ onNavigate }: CareersPageProps) {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px] cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[48px] text-[14px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px] cursor-pointer"
                 >
                   <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                   Prepare Talent Pool Email
@@ -355,17 +355,17 @@ export function CareersPage({ onNavigate }: CareersPageProps) {
                   aria-live="polite"
                   className="mt-6 p-5 bg-canvas-secondary border border-brand-green/40"
                 >
-                  <p className="text-[14px] font-semibold text-ink-primary">
+                  <p className="text-[14px] font-semibold text-ink-primary break-words">
                     Ready to Send to {CAREERS_INFO.careersEmail}
                   </p>
                   <p className="mt-1 text-[13.5px] leading-[1.65] text-ink-secondary">
                     Open your email client below to send your introduction and attach your CV, or
                     copy the formatted summary.
                   </p>
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <div className="mt-4 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
                     <a
                       href={mailtoUrl}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-[13.5px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px]"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-[13.5px] font-semibold text-white bg-brand-green hover:bg-brand-green-dark transition-colors rounded-[2px]"
                     >
                       <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
                       Open Pre-Filled Email
@@ -373,7 +373,7 @@ export function CareersPage({ onNavigate }: CareersPageProps) {
                     <button
                       type="button"
                       onClick={handleCopy}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-[13.5px] font-semibold text-ink-primary bg-white border border-line-subtle hover:border-ink-primary transition-colors rounded-[2px] cursor-pointer"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] text-[13.5px] font-semibold text-ink-primary bg-white border border-line-subtle hover:border-ink-primary transition-colors rounded-[2px] cursor-pointer"
                     >
                       {copied ? (
                         <>

@@ -37,7 +37,7 @@ export function NewsInsightsPage({ onNavigate }: NewsInsightsPageProps) {
       />
 
       <section aria-labelledby="news-list-heading" className="bg-white">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-14 lg:py-20">
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-10 py-12 sm:py-14 lg:py-20">
           <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-line-subtle">
             <h2 id="news-list-heading" className="sr-only">
               Published Announcements and Updates
@@ -46,7 +46,7 @@ export function NewsInsightsPage({ onNavigate }: NewsInsightsPageProps) {
             <div
               role="tablist"
               aria-label="Filter announcements by category"
-              className="inline-flex flex-wrap items-center gap-1 p-1 bg-canvas-secondary border border-line-subtle rounded-[2px]"
+              className="flex flex-wrap items-center gap-1 p-1 w-full sm:w-auto bg-canvas-secondary border border-line-subtle rounded-[2px]"
             >
               {CATEGORIES.map((category) => {
                 const active = selectedCategory === category;
@@ -57,7 +57,7 @@ export function NewsInsightsPage({ onNavigate }: NewsInsightsPageProps) {
                     type="button"
                     aria-selected={active}
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-3.5 py-2 text-[13px] font-semibold transition-colors rounded-[2px] cursor-pointer whitespace-nowrap ${
+                    className={`px-3 sm:px-3.5 py-2 min-h-[40px] text-[12.5px] sm:text-[13px] font-semibold transition-colors rounded-[2px] cursor-pointer text-left sm:whitespace-nowrap ${
                       active
                         ? 'bg-forest-deep text-white'
                         : 'text-ink-secondary hover:text-ink-primary'
